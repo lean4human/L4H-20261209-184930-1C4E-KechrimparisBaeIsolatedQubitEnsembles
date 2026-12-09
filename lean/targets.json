@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184930-1C4E-KechrimparisBaeIsolatedQubitEnsembles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S=\\{(q_i,\\rho_i)\\}_{i=1}^n$ be a finite ensemble of qubit states. A channel $\\mathcal N$ is optimal measurement preserving (OMP) for $S$ if some POVM $M=(M_i)_{i=1}^n$ is optimal for minimum-error discrimination of both $S$ and $S^{(\\mathcal N)}=\\{(q_i,\\mathcal N(\\rho_i))\\}_{i=1}^n$. Call the ensemble isolated if the identity channel is the only OMP channel for it. Is every finite qubit ensemble non-isolated, as Kechrimparis and Bae expected?",
+          "title": "Kechrimparis–Bae question on isolated qubit ensembles",
+          "value": "The question asks whether every qubit discrimination problem admits some nonidentity channel under which an optimal measurement stays optimal."
+        },
+        "zh": {
+          "statement": "设 $S=\\{(q_i,\\rho_i)\\}_{i=1}^n$ 是有限量子比特系综。若存在同一个正算符值测度（POVM）$M=(M_i)_{i=1}^n$，它对原系综 $S$ 和输出系综 $S^{(\\mathcal N)}=\\{(q_i,\\mathcal N(\\rho_i))\\}_{i=1}^n$ 的最小错误态判别均为最优，则称信道 $\\mathcal N$ 对 $S$ 保持最优测量（OMP）。若恒等信道是该系综唯一的 OMP 信道，则称该系综为孤立系综。是否如 Kechrimparis 和 Bae 所预期，每个有限量子比特系综都非孤立？",
+          "title": "Kechrimparis–Bae 的孤立量子比特系综问题",
+          "value": "这个问题关系到每个量子比特态判别任务是否都容许某个非恒等信道，使原有的一个最优测量在信道作用后仍然最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Spiros Kechrimparis",
+          "Joonwoo Bae"
+        ],
+        "locator": "arXiv:2006.16366v2, Conclusions, p. 11, first open problem, “We expect that no isolated ensembles exist but we have not managed to establish the result in general.”",
+        "path": "README.md",
+        "prior_credit": "Kechrimparis and Bae posed the isolation question and showed that two-state and equiprobable qubit ensembles are non-isolated. The fixed TrureTuring declaration refutes the general expectation by constructing an isolated four-state qubit ensemble.",
+        "revision": "0bcc09c029520bb3322b6d9aa0c25b6f7da65202",
+        "sha256": "b4b47afb78b76086fd3d00d7530c504d937ef7d36d07c7975d4ec14d952ab8b9"
+      },
+      "state": "preparing",
+      "target_digest": "ab3f314dab3647acfbec56c0a57c499ac0ad81b74982898e62164cdbe45f1b5c"
+    }
+  }
 }
