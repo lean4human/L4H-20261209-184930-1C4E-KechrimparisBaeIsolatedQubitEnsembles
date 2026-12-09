@@ -24,6 +24,30 @@
           "value": "这个问题关系到每个量子比特态判别任务是否都容许某个非恒等信道，使原有的一个最优测量在信道作用后仍然最优。"
         }
       },
+      "review": {
+        "boundary_cases": "Normalization excludes n = 0. Zero POVM effects, pure and mixed states, repeated states, equal and unequal priors and multiple optima are permitted. Zero-prior labels in a probabilistic presentation can be removed and restored with zero measurement effects.",
+        "correspondence": {
+          "conclusion": "For each valid finite ensemble, the set of CPTP maps sharing an optimal measurement is not the singleton identity. Lean states the corresponding negation of isolation.",
+          "correspondence": "The frozen README statement, assumptions and source are the verbatim decoded English submission. Both translations describe the same mathematical objects. Target.lean gives the exact finite score and shared-optimum and isolation quantifiers.",
+          "definitions": "Preliminaries pp. 1–2 and Eq. (1) define density states, POVMs and minimum-error optimization. Definition 1 pp. 2–3 requires the same optimal measurement before and after the channel.",
+          "hypotheses": "The target ranges over finite labeled qubit density families with real positive priors totaling one, and arbitrary complex-linear completely positive trace-preserving matrix maps.",
+          "reviewer": "site-review-V4wa-k9nK0apRlohdP4hTgatER3vCYQIYDYGLhLzPmU",
+          "scope": "The first open question in the 2020 paper is the registered proposition. The second question about higher-dimensional OMP criteria and its linearly independent-state subcase are independent. The four-state refutation is credited to fixed TrureTuring work.",
+          "source_statement": "ArXiv:2006.16366v2, p. 9 after Eq. (51) and p. 11 Conclusions first open problem ask whether all OMP sets can be trivial and express the expectation that no isolated ensembles exist."
+        },
+        "dependencies": "The target imports Mathlib only, using finite sums, complex matrix order, linear maps and reindexed matrix-unit tensor products. The solution imports the separately pinned TrureTuring declaration and the exact target. Server elaboration and proof CI establish kernel compatibility.",
+        "domains": "Finite label count n, real prior family and complex 2×2 density matrices. POVM effects are positive semidefinite over the same space and all channels are complex-linear maps on that space.",
+        "evidence": {
+          "audit_sha256": "6e1c66d98f2c3b96894c059e0e5966e73184aaa820ccc0199e2f1b4cc14d6d0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b31bb7f37d6160e250f233a3a844c2e04d6b5bd851450f315f082880044077b0"
+        },
+        "nonvacuity": "Physical examples exist, such as a one-state ensemble with prior one and I₂/2. Each nonempty family admits a POVM and a continuous linear score achieves its optimum on the compact POVM set. The identity is CPTP and shares every input optimal POVM.",
+        "preparer": "site-publication-0bcc09c029520bb3322b6d9aa0c25b6f7da65202",
+        "reviewer": "site-review-V4wa-k9nK0apRlohdP4hTgatER3vCYQIYDYGLhLzPmU",
+        "source_sha256": "b4b47afb78b76086fd3d00d7530c504d937ef7d36d07c7975d4ec14d952ab8b9",
+        "target_digest": "ab3f314dab3647acfbec56c0a57c499ac0ad81b74982898e62164cdbe45f1b5c"
+      },
       "source": {
         "authors": [
           "Spiros Kechrimparis",
@@ -35,7 +59,7 @@
         "revision": "0bcc09c029520bb3322b6d9aa0c25b6f7da65202",
         "sha256": "b4b47afb78b76086fd3d00d7530c504d937ef7d36d07c7975d4ec14d952ab8b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab3f314dab3647acfbec56c0a57c499ac0ad81b74982898e62164cdbe45f1b5c"
     }
   }
