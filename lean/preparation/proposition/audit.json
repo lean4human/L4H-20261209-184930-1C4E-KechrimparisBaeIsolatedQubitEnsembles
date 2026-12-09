@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the sum of priors is zero and cannot equal one. The one-state case and repeated density operators remain within the domain.",
+      "clause": "ensemble",
+      "conclusion": "The universal assertion asks for non-isolation of each valid ensemble described by the finite family.",
+      "definitions": "Fin n indexes the ensemble and QubitMatrix abbreviates Matrix (Fin 2) (Fin 2) ℂ, the operator space of a single qubit.",
+      "dependencies": "Fin, real numbers, complex matrices and sums come from Mathlib. Upstream claim lines 205–207 quantify over the same families.",
+      "hypotheses": "The following implications impose positive normalized priors and density operators on every label, matching the physical ensemble domain.",
+      "nonvacuity": "A one-state ensemble with prior one and density matrix I₂/2 satisfies the domain conditions, and the pinned counterexample uses four labels.",
+      "quantifiers": "For every finite label count n and every real prior family and matrix family, the universal telescope ranges over all labeled ensembles.",
+      "scope_and_credit": "ArXiv v2 Preliminaries pp. 1–2 supplies the ensemble convention. The original authors ask the first Conclusions question for qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-probability labels can be deleted without losing a shared optimum for the positive subensemble since zero POVM effects can be restored.",
+      "clause": "prior-normalization",
+      "conclusion": "Every ensemble whose priors meet both conditions remains subject to the same non-isolation conclusion.",
+      "definitions": "The real-valued q family represents the prior probabilities and the finite sum is their total mass.",
+      "dependencies": "Lean real arithmetic and Finset sums express the priors. The same inequalities and normalization occur in upstream claim line 206.",
+      "hypotheses": "The two implications require positivity and total probability one before the non-isolation assertion applies.",
+      "nonvacuity": "The prior family of the pinned four-state witness is (9/28, 9/28, 5/28, 5/28), so all entries are positive and sum to one.",
+      "quantifiers": "Each label i is quantified in Fin n, so strict positivity is imposed on all priors and normalization sums over all labels.",
+      "scope_and_credit": "The paper uses a priori probabilities in Eq. (1). Strict positivity is the archived convention of preregistration #15684.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one pure states and full-rank mixed states both satisfy the density predicate when their trace equals one.",
+      "clause": "density-domain",
+      "conclusion": "The conclusion concerns exactly ensembles of valid qubit density operators and the full complex-linear channel domain.",
+      "definitions": "A density is a complex two-by-two positive semidefinite matrix whose trace is one. Positive semidefiniteness includes Hermiticity.",
+      "dependencies": "The target uses Mathlib Matrix.PosSemidef and Matrix.trace. The pinned upstream module opens the existing IsDensity owner.",
+      "hypotheses": "The hypothesis (∀ i, IsDensity (ρ i)) supplies physical density states for all labels, including mixed states.",
+      "nonvacuity": "For example I₂/2 has nonnegative eigenvalues and trace one, so the density requirement admits physical states.",
+      "quantifiers": "The target requires IsDensity for every index i of the arbitrary family ρ in the universal telescope.",
+      "scope_and_credit": "ArXiv v2 p. 1 Preliminaries defines states as Hermitian positive semidefinite trace-one operators. The result is limited to qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are admitted as positive semidefinite matrices and the paper permits outcomes that never identify a state.",
+      "clause": "povm",
+      "conclusion": "Only valid POVMs can witness optimality or serve as common optimal measurements for the channel.",
+      "definitions": "IsPOVM defines exactly n positive semidefinite effects summing to the identity matrix, represented by matrix one in Lean.",
+      "dependencies": "Matrix order, matrix identity and finite sums come from Mathlib. The upstream IsOptimalPOVM uses the existing IsPOVM owner.",
+      "hypotheses": "IsOptimalPOVM requires IsPOVM for the proposed measurement and bounds the score of every competing admissible POVM.",
+      "nonvacuity": "For n ≥ 1, assigning the identity to one label and zero to all others gives a valid POVM.",
+      "quantifiers": "For each family M indexed by Fin n, every component is tested for positive semidefiniteness and the full finite sum is constrained.",
+      "scope_and_credit": "ArXiv v2 Preliminaries pp. 1–2 and Eq. (1) give the same POVM constraints, including zero effects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of several competing optimal scores is allowed, and the definition permits multiple optimal POVMs for a single ensemble.",
+      "clause": "guessing-optimality",
+      "conclusion": "The inequality places M at the maximum guessing probability, which is equivalent to minimum average error discrimination.",
+      "definitions": "The finite score uses q i times the real part of the trace of ρ i multiplied by the effect. Trace cyclicity agrees with Eq. (1).",
+      "dependencies": "Mathlib matrix multiplication, trace, real part and real order express the objective. Upstream lines 192–196 use the same comparison.",
+      "hypotheses": "The proposed and competing measurements are valid POVMs, while the ensemble hypotheses supply positive normalized priors and densities.",
+      "nonvacuity": "For a fixed physical ensemble the set of POVMs is nonempty and compact in finite dimension and the finite trace score is continuous.",
+      "quantifiers": "For the given priors and states, the proposed M must have score at least that of every family F that satisfies IsPOVM.",
+      "scope_and_credit": "ArXiv v2 p. 2 Eq. (1) gives the guessing probability maximization over exactly these POVMs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-dimensional ancilla test is vacuous, while the k = 1 test yields ordinary positivity and all higher dimensions enforce complete positivity.",
+      "clause": "channel-domain",
+      "conclusion": "A channel satisfying the CPTP hypotheses can witness OMP, and isolation demands that every such witness equal the identity linear map.",
+      "definitions": "QubitMap is complex-linear on two-by-two matrices. ancillaExtension represents N tensor the identity in joint matrix-unit coordinates.",
+      "dependencies": "The tensor-product matrix-unit basis, reindexing and trace use Mathlib. Upstream names the pinned MatrixMap and IsCPTP owners.",
+      "hypotheses": "The channel must preserve positivity under all finite ancilla extensions and preserve the trace on each input matrix A.",
+      "nonvacuity": "The identity linear map is CPTP, and ordinary nonidentity physical channels such as depolarizing channels also belong to the quantified domain.",
+      "quantifiers": "Isolation ranges over every complex-linear N. Complete positivity ranges over every finite ancillary dimension k and positive semidefinite X.",
+      "scope_and_credit": "The first question on p. 11 explicitly uses CPTP maps. The restriction to the qubit matrix domain matches the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition allows nonunique optima and any common optimum suffices. Zero measurement effects and equal priors remain admissible.",
+      "clause": "omp-shared-optimum",
+      "conclusion": "The displayed existential conjunction exactly states that the input and output ensembles share an optimal measurement.",
+      "definitions": "The input family is ρ and the output family is fun i => N (ρ i). Both optimization objectives retain q and the same measurement M.",
+      "dependencies": "Both optimality predicates use the same target definition and underlying Mathlib matrix operations. Upstream lines 198–200 state the identical existential shape.",
+      "hypotheses": "Each IsOptimalPOVM conjunct includes POVM validity and universal score comparison. The isolation predicate supplies the CPTP hypothesis.",
+      "nonvacuity": "The identity channel shares any optimal POVM with the unchanged ensemble. Finite-dimensional optimum existence follows from compactness.",
+      "quantifiers": "There exists one common POVM M satisfying both optimality statements for the input and channel output with the same priors.",
+      "scope_and_credit": "ArXiv v2 Definition 1, pp. 2–3, specifies a POVM solving discrimination for both ensembles and the fixed output priors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity always preserves an optimum. When a nonidentity CPTP map preserves even one optimum, the universal isolation condition fails.",
+      "clause": "isolation",
+      "conclusion": "A valid ensemble is isolated exactly when each shared-optimum CPTP channel equals the identity, which is itself always an OMP channel.",
+      "definitions": "IsIsolated requires equality with LinearMap.id on the whole matrix space for every physical channel sharing an optimum.",
+      "dependencies": "The target uses its own IsCPTP and IsOMP predicates and Mathlib LinearMap.id. Upstream lines 202–203 employ the same universal formula.",
+      "hypotheses": "The two antecedents of the implication require CPTP and a shared optimum for the same valid ensemble.",
+      "nonvacuity": "The pinned theorem isolated at lines 710–719 supplies exactly an ensemble for which this restrictive property holds.",
+      "quantifiers": "The universally quantified N ranges over all qubit linear maps, with the CPTP condition followed by the OMP implication.",
+      "scope_and_credit": "ArXiv v2 p. 9 after Eq. (51) describes all OMP sets as trivial precisely when admissible channels consist of the identity alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal target includes one-state, multi-state, equal-prior and unequal-prior ensembles, with the empty family excluded by normalization.",
+      "clause": "expectation",
+      "conclusion": "The frozen proposition is the authors’ universal expectation of no isolated ensembles. Its negation is witnessed by one isolated ensemble.",
+      "definitions": "Non-isolation is the negation of IsIsolated and classically amounts to the existence of a nonidentity CPTP shared-optimum channel.",
+      "dependencies": "The target definitions are self-contained in Mathlib. The separately cited pinned upstream result proves ¬ claim with the same quantified shape.",
+      "hypotheses": "The three validity implications impose positivity, normalization and density conditions for the entire ensemble.",
+      "nonvacuity": "There are valid ensembles in the domain, and the fixed upstream result refutes the universal statement at a specific four-state ensemble.",
+      "quantifiers": "The preceding universal telescope ranges over every n, prior family and qubit state family satisfying the explicit validity hypotheses.",
+      "scope_and_credit": "ArXiv v2 p. 11 first Conclusions question is due to Spiros Kechrimparis and Joonwoo Bae. TrureTuring supplies the subsequent four-state refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b31bb7f37d6160e250f233a3a844c2e04d6b5bd851450f315f082880044077b0",
+  "repository": "lean4human/L4H-20261209-184930-1C4E-KechrimparisBaeIsolatedQubitEnsembles",
+  "reviewer_operation": "site-review-V4wa-k9nK0apRlohdP4hTgatER3vCYQIYDYGLhLzPmU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the complete frozen problem statement and all assumptions: finite qubit ensemble, positive normalized priors, trace-one positive density matrices, POVM domain, minimum-error objective, full CPTP domain, shared POVM, isolation quantifier and the universal non-isolation conclusion. They correspond to the original paper’s Preliminaries, Eq. (1), Definition 1, p. 9 after Eq. (51), and p. 11 first Conclusions question. The two-state and equal-prior special results and independent higher-dimensional question are accurately scoped. Both decoded translations preserve these conditions and the fixed upstream result has the negation direction.",
+  "source_digest": "b4b47afb78b76086fd3d00d7530c504d937ef7d36d07c7975d4ec14d952ab8b9",
+  "target_id": "proposition"
+}
